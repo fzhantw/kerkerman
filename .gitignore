@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env
+# kaomoji groups pipeline intermediates (corpus-stats.json, groups-report.md
+# and public/data/kaomoji-groups.json are deliverables and stay tracked)
+data/labels/
+data/label-tasks.json
+data/corpus-analyzed.json
+.wrangler/
+.DS_Store
+*.tsbuildinfo
+.idea/
+*.bak
