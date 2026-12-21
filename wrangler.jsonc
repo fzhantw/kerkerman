@@ -1,9 +1,21 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
+  // 純靜態部署：沒有 main、沒有任何 binding（KV／D1／R2／AI 都不用），
+  // 請求只會打到 Static Assets，不會產生 Worker 執行費用。
+  // 加 main 或 binding 之前，先確認是否會開始計費。
   "name": "kaomoji-transformer",
+  "account_id": "8e5e25a46627c443f77bceb2fb92f2f0",
   "compatibility_date": "2026-12-18",
   "assets": {
     "directory": "./dist",
+    // /eval 等前端路由交給 React 處理
     "not_found_handling": "single-page-application"
-  }
+  },
+  // 首次 wrangler deploy 時會自動建立 kaomoji.fzhan.tw 的 DNS 紀錄與憑證
+  "routes": [
+    { "pattern": "kaomoji.fzhan.tw", "custom_domain": true }
+  ],
+  // 只走自己的網域，不開 *.workers.dev 與預覽網址
+  "workers_dev": false,
+  "preview_urls": false
 }

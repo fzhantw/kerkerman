@@ -88,6 +88,16 @@ npm run dev
 # 4. TypeScript 型別檢查與正式打包
 npm run build
 
-# 5. 部署至 Cloudflare Workers (Static Assets)
+# 5. 部署前檢查（打包＋wrangler dry-run，不會上傳）
+npm run deploy:check
+
+# 6. 部署至 Cloudflare Workers (Static Assets)
 npm run deploy
 ```
+
+### 線上網址與費用
+
+- 正式網址：<https://kaomoji.fzhan.tw>（`wrangler.jsonc` 的 `routes` 以 custom domain 綁定，第一次 `npm run deploy` 會自動建立 DNS 紀錄與憑證；`*.workers.dev` 與預覽網址都關閉）。
+- 只部署靜態檔：沒有 `main`、沒有任何 binding，Cloudflare 對靜態資源請求不計費，被大量瀏覽也不會產生帳單。
+- 不需要任何 API 金鑰或環境變數：AI 判讀在訪客自己的瀏覽器跑，模型由訪客從 Hugging Face 下載。`scripts/label-groups.mjs` 用到的 `DEEPSEEK_API_KEY` 只在本機離線產生分群資料時使用，不會進入打包檔，也不要寫進 repo。
+- 單一靜態檔上限 25 MiB；目前最大的是 onnxruntime 的 `.wasm`（約 21.6 MB），之後升級 `@huggingface/transformers` 時要留意。
